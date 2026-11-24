@@ -27,3 +27,10 @@ The Jacobi eigenvalue algorithm is short, stable for symmetric matrices, and nee
 The input must be a non-empty square matrix that is symmetric within a small tolerance. If it is not, `jacobi_eigen` raises `SymmetricEigendecompositionError`. Empty matrices are rejected rather than treated as zero-dimensional. The implementation uses a cyclic sweep and stops when the sum of squared off-diagonal entries falls below `tol * tol`; the default tolerance is `1e-12`.
 
 Eigenvalues are sorted in ascending order. Eigenvectors are returned as a list of lists, where `eigenvectors[i][j]` is the j-th component of the i-th eigenvector. The sign of each eigenvector is arbitrary; tests that need a fixed sign should normalize it themselves.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
